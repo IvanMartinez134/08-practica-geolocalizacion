@@ -63,7 +63,7 @@
   function habilitarSelectorManualZona(mensaje) {
     mostrar(panelManual);
     manualHint.textContent =
-      mensaje || 'Selecciona tu zona manualmente para continuar sin GPS.';
+      mensaje || 'Selecciona tu estado manualmente para continuar sin GPS.';
   }
 
   // --- Lectura real de la ubicación (siempre desde un clic) ---
@@ -82,7 +82,7 @@
         ocultarCargando();
         establecerMensaje(error.message, 'error');
         habilitarSelectorManualZona(
-          'No pudimos obtener tu ubicación. Selecciona tu zona manualmente.'
+          'No pudimos obtener tu ubicación. Selecciona tu estado manualmente.'
         );
       });
   }
@@ -111,7 +111,7 @@
             'error'
           );
           habilitarSelectorManualZona(
-            'Permiso bloqueado. Selecciona tu zona manualmente.'
+            'Permiso bloqueado. Selecciona tu estado manualmente.'
           );
           mostrar(ayudaPermiso);
         }
@@ -131,27 +131,27 @@
   btnCancelar.addEventListener('click', function () {
     ocultar(tarjetaPrePermiso);
     establecerMensaje(
-      'No compartiste tu ubicación. Puedes elegir tu zona manualmente.',
+      'No compartiste tu ubicación. Puedes elegir tu estado manualmente.',
       'aviso'
     );
     habilitarSelectorManualZona(
-      'Selecciona tu zona para continuar sin usar el GPS.'
+      'Selecciona tu estado para continuar sin usar el GPS.'
     );
   });
 
-  // --- Selector manual de zona (Plan B) ---
+  // --- Selector manual de estado (Plan B) ---
   selectorZona.addEventListener('change', function () {
-    var zona = selectorZona.value;
+    var estado = selectorZona.value;
 
-    if (!zona) {
+    if (!estado) {
       ocultar(manualResultado);
       manualResultado.textContent = '';
       return;
     }
 
-    manualResultado.textContent = 'Zona seleccionada: ' + zona;
+    manualResultado.textContent = 'Estado seleccionado: ' + estado;
     mostrar(manualResultado);
-    establecerMensaje('Usando ubicación manual: ' + zona + '.', 'exito');
+    establecerMensaje('Usando ubicación manual (estado): ' + estado + '.', 'exito');
   });
 
   // --- Registro del Service Worker ---

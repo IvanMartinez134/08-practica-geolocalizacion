@@ -1,7 +1,7 @@
 // sw.js - Service Worker con precaché del App Shell
 // Incluye ./geo-helper.js dentro de los activos precacheados.
 
-const CACHE_NAME = 'geo-pwa-v1';
+const CACHE_NAME = 'geo-pwa-v2';
 const APP_SHELL = [
   './',
   './index.html',
