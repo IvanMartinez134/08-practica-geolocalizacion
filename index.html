@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="PWA de geolocalización consciente y reutilizable">
+  <title>Geolocalización Consciente | PWA</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1>Geolocalización Consciente</h1>
+    <p class="subtitulo">Adjunta tu ubicación a un reporte técnico de forma transparente y ética.</p>
+  </header>
+
+  <main class="contenedor">
+    <!-- Acción principal -->
+    <section class="tarjeta">
+      <h2>Reporte técnico</h2>
+      <p>Puedes adjuntar las coordenadas del dispositivo o elegir tu zona manualmente.</p>
+      <button id="btn-adjuntar" class="boton boton-primario" type="button">
+        Adjuntar mi ubicación
+      </button>
+      <p id="mensaje-estado" class="mensaje" role="status" aria-live="polite"></p>
+      <p id="cargando" class="cargando oculto" aria-live="polite">Obteniendo coordenadas...</p>
+    </section>
+
+    <!-- Tarjeta de pre-permiso (Patrón Pre-Permiso) -->
+    <section id="tarjeta-pre-permiso" class="tarjeta tarjeta-permiso oculto">
+      <h2>¿Por qué necesitamos tu ubicación?</h2>
+      <p>
+        Usamos tu ubicación <strong>aproximada</strong> para adjuntar las coordenadas al
+        reporte técnico y poder asignarlo a la sucursal más cercana. No compartimos tu
+        ubicación con terceros.
+      </p>
+      <div class="acciones">
+        <button id="btn-confirmar-ubicacion" class="boton boton-primario" type="button">
+          Compartir mi ubicación
+        </button>
+        <button id="btn-cancelar-permiso" class="boton boton-secundario" type="button">
+          Ahora no
+        </button>
+      </div>
+    </section>
+
+    <!-- Panel de resultados -->
+    <section id="panel-resultado" class="tarjeta tarjeta-resultado oculto">
+      <h2>Tu ubicación</h2>
+      <p class="coord-linea">
+        <span class="etiqueta">Coordenadas:</span>
+        <span id="coords-texto">—</span>
+      </p>
+      <p class="coord-linea">
+        <span class="etiqueta">Margen de error:</span>
+        <span id="precision-texto">—</span>
+      </p>
+      <span id="calidad-badge" class="badge">—</span>
+    </section>
+
+    <!-- Plan B: selector manual de zona -->
+    <section id="panel-manual" class="tarjeta tarjeta-manual oculto">
+      <h2>Selecciona tu zona manualmente</h2>
+      <p id="manual-hint" class="aviso"></p>
+      <label for="selector-zona">Zona / Municipio:</label>
+      <select id="selector-zona" class="selector">
+        <option value="">— Selecciona una zona —</option>
+        <option value="Centro">Centro</option>
+        <option value="Norte">Norte</option>
+        <option value="Sur">Sur</option>
+        <option value="Este">Este</option>
+        <option value="Oeste">Oeste</option>
+      </select>
+      <p id="manual-resultado" class="manual-resultado oculto"></p>
+    </section>
+
+    <!-- Ayuda para reactivar el permiso -->
+    <section id="ayuda-permiso" class="tarjeta tarjeta-ayuda oculto">
+      <h2>Cómo reactivar el permiso</h2>
+      <p>El acceso a la ubicación fue bloqueado. Para volver a habilitarlo:</p>
+      <ul>
+        <li><strong>Chrome / Android:</strong> toca el candado en la barra de direcciones → Permisos → Ubicación → Permitir.</li>
+        <li><strong>iPhone (Safari):</strong> Ajustes → Safari → Ubicación → Permitir.</li>
+        <li><strong>Escritorio:</strong> haz clic en el candado del sitio → Ubicación → Permitir y recarga.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Práctica PWA · JavaScript Vanilla · Geolocation API</p>
+  </footer>
+
+  <!-- Orden de carga obligatorio: geo-helper.js antes de app.js -->
+  <script src="./geo-helper.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
